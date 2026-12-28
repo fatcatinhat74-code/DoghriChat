@@ -6,36 +6,218 @@
 <title>Doghri Chat has moved</title>
 <meta name="theme-color" content="#222222">
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: light dark; --gold: #FBC248; --brown: #936D1C; --ink: #222; --soft: #555; --bg: #FFF6E5; --card: #fff; --line: #eee; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-         background: #FFF6E5; color: #222; }
-  .card { width: 100%; max-width: 420px; background: #fff; border-radius: 24px; padding: 32px 26px; text-align: center;
-          box-shadow: 0 10px 30px rgba(0,0,0,.08); border-top: 5px solid #FBC248; }
-  .icon { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 20px; background: #222; color: #FBC248;
-          display: grid; place-items: center; font-size: 36px; }
-  h1 { margin: 0 0 10px; font-size: 24px; }
-  p { margin: 0 0 24px; color: #555; line-height: 1.5; font-size: 16px; }
-  a.btn { display: block; padding: 15px; border-radius: 14px; background: #936D1C; color: #fff; font-weight: 700;
-          font-size: 17px; text-decoration: none; }
-  a.btn:active { opacity: .85; }
-  .link { margin-top: 16px; font-size: 13px; color: #888; word-break: break-all; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  .card { width: 100%; max-width: 440px; background: var(--card); border-radius: 24px; padding: 28px 22px; text-align: center;
+          box-shadow: 0 10px 30px rgba(0,0,0,.08); border-top: 5px solid var(--gold); }
+  .warn { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 18px; background: #222; color: var(--gold); display: grid; place-items: center; font-size: 32px; }
+  h1 { margin: 0 0 8px; font-size: 23px; }
+  p.lead { margin: 0 0 20px; color: var(--soft); line-height: 1.5; font-size: 15.5px; }
+  a.btn { display: block; padding: 15px; border-radius: 14px; background: var(--brown); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
+  .link { margin: 10px 0 0; font-size: 13px; color: #888; word-break: break-all; }
+  h2 { margin: 28px 0 12px; font-size: 18px; }
+
+  /* tabs */
+  .tabs { display: inline-flex; background: #f3efe6; border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 16px; }
+  .tabs button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 14px; color: var(--soft); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--brown); color: #fff; }
+
+  /* phone */
+  .phone { position: relative; width: 230px; height: 420px; margin: 0 auto; border-radius: 34px; background: #111; padding: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 26px; overflow: hidden; background: #f2f2f7; color: #111; text-align: left; font-size: 11px; }
+  .notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 70px; height: 18px; border-radius: 10px; background: #111; z-index: 9; }
+  .scene { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; }
+  .scene.on { opacity: 1; }
+
+  /* safari page */
+  .url { position: absolute; top: 34px; left: 10px; right: 10px; height: 26px; border-radius: 9px; background: #e3e3e8; display: grid; place-items: center; font-size: 10px; color: #333; }
+  .page { position: absolute; top: 68px; left: 10px; right: 10px; bottom: 56px; border-radius: 12px; background: #FFF6E5; display: grid; place-items: center; }
+  .page img, .home-ic img { width: 54px; height: 54px; border-radius: 13px; display: block; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; background: #f9f9fb; border-top: 1px solid #ddd; display: flex; justify-content: space-around; align-items: center; color: #0a84ff; }
+  .bar svg { width: 18px; height: 18px; }
+  .hot { position: relative; }
+  .hot::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid #ff3b30; animation: pulse 1.1s infinite; }
+  @keyframes pulse { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+
+  /* share sheet */
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 74%; background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 20px rgba(0,0,0,.15); padding: 12px 10px; }
+  .grab { width: 34px; height: 4px; border-radius: 2px; background: #ccc; margin: 0 auto 10px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border-radius: 9px; background: #f2f2f7; margin-bottom: 6px; font-size: 11.5px; }
+  .row.hl { background: #fff4d6; outline: 2px solid #ff3b30; font-weight: 700; }
+  .row svg { width: 15px; height: 15px; color: #333; }
+
+  /* add dialog */
+  .dlg-top { position: absolute; top: 34px; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; font-size: 12px; }
+  .dlg-top .cancel { color: #0a84ff; }
+  .dlg-top .add { color: #0a84ff; font-weight: 700; padding: 3px 8px; border-radius: 8px; outline: 2px solid #ff3b30; }
+  .dlg-body { position: absolute; top: 70px; left: 10px; right: 10px; background: #fff; border-radius: 12px; padding: 12px; display: flex; gap: 10px; align-items: center; }
+  .dlg-body img { width: 46px; height: 46px; border-radius: 11px; }
+
+  /* home screen */
+  .home { background: linear-gradient(160deg, #3a2a10, #936D1C 55%, #FBC248); }
+  .grid { position: absolute; top: 46px; left: 14px; right: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-size: 9px; }
+  .app i { width: 40px; height: 40px; border-radius: 11px; background: rgba(255,255,255,.28); display: block; }
+  .home-ic { animation: pop .6s ease-out both; }
+  .home-ic img { width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 0 0 2px #fff; }
+  @keyframes pop { 0% { transform: scale(.2); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+  /* android menu */
+  .abar { position: absolute; top: 30px; left: 0; right: 0; height: 34px; background: #fff; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-bottom: 1px solid #ddd; }
+  .abar .u { flex: 1; height: 22px; border-radius: 11px; background: #eee; display: grid; place-items: center; font-size: 9.5px; }
+  .abar .dots { width: 20px; text-align: center; font-weight: 900; font-size: 14px; color: #333; }
+  .amenu { position: absolute; top: 40px; right: 8px; width: 150px; background: #fff; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.2); padding: 6px; }
+  .amenu .row { background: transparent; margin: 0; }
+  .amenu .row.hl { background: #fff4d6; }
+
+  /* steps */
+  .steps { margin: 16px 0 0; text-align: left; }
+  .step { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border-radius: 12px; color: var(--soft); font-size: 14.5px; line-height: 1.4; cursor: pointer; }
+  .step b.n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #eee; color: #555; font-size: 12px; }
+  .step.on { background: #fff4d6; color: var(--ink); }
+  .step.on b.n { background: var(--brown); color: #fff; }
+  .ctrl { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+  .ctrl button { border: 1px solid #ddd; background: transparent; color: var(--ink); border-radius: 10px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+
   @media (prefers-color-scheme: dark) {
-    body { background: #161616; color: #eee; }
-    .card { background: #222; box-shadow: none; }
-    p { color: #bbb; }
+    :root { --ink: #eee; --soft: #bbb; --bg: #161616; --card: #222; }
+    .card { box-shadow: none; }
     a.btn { background: #D4A851; color: #161616; }
+    .tabs { background: #2c2c2c; }
+    .tabs button[aria-selected="true"] { background: #D4A851; color: #161616; }
+    .step.on { background: #3a3220; }
+    .step b.n { background: #333; color: #bbb; }
+    .step.on b.n { background: #D4A851; color: #161616; }
+    .ctrl button { border-color: #444; }
   }
+  @media (prefers-reduced-motion: reduce) { .hot::after, .home-ic { animation: none; } .scene { transition: none; } }
 </style>
 </head>
 <body>
   <main class="card">
-    <div class="icon" aria-hidden="true">⚠</div>
+    <div class="warn" aria-hidden="true">⚠</div>
     <h1>This version has expired</h1>
-    <p>Doghri Chat has a new app. Open the new version below, then add it to your Home Screen again (Share → Add to Home Screen).</p>
+    <p class="lead">Doghri Chat has a new app. Open it below, then add it to your Home Screen so it opens like an app.</p>
     <a class="btn" href="https://doghri-chat.web.app">Go to the new app</a>
-    <div class="link">https://doghri-chat.web.app</div>
+    <p class="link">https://doghri-chat.web.app</p>
+
+    <h2>How to add it to your Home Screen</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-os="ios">iPhone</button>
+      <button type="button" role="tab" aria-selected="false" data-os="android">Android</button>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen" id="screen">
+        <div class="notch"></div>
+        <!-- iPhone 1: Safari, Share button -->
+        <div class="scene" data-scene="ios-0">
+          <div class="url">doghri-chat.web.app</div>
+          <div class="page"><img src="https://doghri-chat.web.app/icons/apple-touch-icon.png" alt=""></div>
+          <div class="bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            <span class="hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13l-8-4z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+          </div>
+        </div>
+        <!-- iPhone 2: share sheet -->
+        <div class="scene" data-scene="ios-1">
+          <div class="url">doghri-chat.web.app</div>
+          <div class="page"></div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="row">Copy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div>
+            <div class="row">Add to Favourites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 10l6-1z"/></svg></div>
+            <div class="row hl">Add to Home Screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div>
+            <div class="row">Find on Page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></div>
+          </div>
+        </div>
+        <!-- iPhone 3: Add -->
+        <div class="scene" data-scene="ios-2">
+          <div class="dlg-top"><span class="cancel">Cancel</span><b>Add to Home Screen</b><span class="add">Add</span></div>
+          <div class="dlg-body"><img src="https://doghri-chat.web.app/icons/apple-touch-icon.png" alt=""><div><b>Doghri Chat</b><br><span style="color:#888">doghri-chat.web.app</span></div></div>
+        </div>
+        <!-- 4: home screen (both) -->
+        <div class="scene home" data-scene="home">
+          <div class="grid">
+            <span class="app"><i></i>Phone</span><span class="app"><i></i>Mail</span><span class="app"><i></i>Photos</span><span class="app"><i></i>Camera</span>
+            <span class="app"><i></i>Clock</span><span class="app"><i></i>Maps</span><span class="app"><i></i>Notes</span>
+            <span class="app home-ic" id="home-ic"><img src="https://doghri-chat.web.app/icons/apple-touch-icon.png" alt="">Doghri Chat</span>
+          </div>
+        </div>
+        <!-- Android 1: Chrome menu -->
+        <div class="scene" data-scene="android-0">
+          <div class="abar"><span class="u">doghri-chat.web.app</span><span class="dots hot">⋮</span></div>
+          <div class="page" style="top:74px;bottom:12px"><img src="https://doghri-chat.web.app/icons/apple-touch-icon.png" alt=""></div>
+        </div>
+        <!-- Android 2: Install app -->
+        <div class="scene" data-scene="android-1">
+          <div class="abar"><span class="u">doghri-chat.web.app</span><span class="dots">⋮</span></div>
+          <div class="page" style="top:74px;bottom:12px"></div>
+          <div class="amenu">
+            <div class="row">New tab</div><div class="row">Bookmarks</div>
+            <div class="row hl">Install app</div><div class="row">Share…</div>
+          </div>
+        </div>
+        <!-- Android 3: Install -->
+        <div class="scene" data-scene="android-2">
+          <div class="page" style="top:40px;bottom:12px;opacity:.4"></div>
+          <div class="dlg-body" style="top:140px;flex-direction:column;text-align:center">
+            <b>Install app?</b><img src="https://doghri-chat.web.app/icons/apple-touch-icon.png" alt="" style="margin:4px auto"><span>Doghri Chat</span>
+            <div style="display:flex;gap:16px;justify-content:flex-end;width:100%;margin-top:6px;color:#0a84ff"><span>Cancel</span><b class="add" style="outline:2px solid #ff3b30;border-radius:8px;padding:2px 8px">Install</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps" id="steps"></div>
+    <div class="ctrl"><button type="button" id="prev">‹ Back</button><button type="button" id="play">Pause</button><button type="button" id="next">Next ›</button></div>
   </main>
+
+<script>
+(function () {
+  var GUIDES = {
+    ios: [
+      ['ios-0', 'Open the link in <b>Safari</b> and tap the <b>Share</b> button (square with an arrow) at the bottom.'],
+      ['ios-1', 'Scroll down and tap <b>Add to Home Screen</b>.'],
+      ['ios-2', 'Tap <b>Add</b> at the top right.'],
+      ['home', 'Open <b>Doghri Chat</b> from your Home Screen. It now works like an app.']
+    ],
+    android: [
+      ['android-0', 'Open the link in <b>Chrome</b> and tap the <b>⋮</b> menu at the top right.'],
+      ['android-1', 'Tap <b>Install app</b> (or <b>Add to Home screen</b>).'],
+      ['android-2', 'Tap <b>Install</b>.'],
+      ['home', 'Open <b>Doghri Chat</b> from your Home Screen.']
+    ]
+  };
+  var os = /android/i.test(navigator.userAgent) ? 'android' : 'ios', i = 0, timer = null, playing = true;
+  var scenes = document.querySelectorAll('.scene'), steps = document.getElementById('steps');
+
+  function show() {
+    var g = GUIDES[os], cur = g[i][0];
+    scenes.forEach(function (s) { s.classList.toggle('on', s.dataset.scene === cur); });
+    if (cur === 'home') { var ic = document.getElementById('home-ic'); ic.style.animation = 'none'; void ic.offsetWidth; ic.style.animation = ''; }
+    steps.innerHTML = g.map(function (s, k) {
+      return '<div class="step' + (k === i ? ' on' : '') + '" data-k="' + k + '"><b class="n">' + (k + 1) + '</b><span>' + s[1] + '</span></div>';
+    }).join('');
+    document.querySelectorAll('[data-os]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.os === os)); });
+  }
+  function go(d) { var n = GUIDES[os].length; i = (i + d + n) % n; show(); }
+  function start() { stop(); timer = setInterval(function () { go(1); }, 3200); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+
+  document.getElementById('next').onclick = function () { go(1); if (playing) start(); };
+  document.getElementById('prev').onclick = function () { go(-1); if (playing) start(); };
+  document.getElementById('play').onclick = function () { playing = !playing; this.textContent = playing ? 'Pause' : 'Play'; playing ? start() : stop(); };
+  steps.onclick = function (e) { var s = e.target.closest('[data-k]'); if (s) { i = +s.dataset.k; show(); if (playing) start(); } };
+  document.querySelectorAll('[data-os]').forEach(function (b) { b.onclick = function () { os = b.dataset.os; i = 0; show(); if (playing) start(); }; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { playing = false; document.getElementById('play').textContent = 'Play'; }
+  show(); if (playing) start();
+})();
+</script>
 </body>
 </html>
